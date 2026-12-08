@@ -46,6 +46,10 @@ DEFAULTS = [
 ]
 DEFAULT = {k: (label, blurb, prompt) for k, label, blurb, prompt in DEFAULTS}
 
+# How many characters of an app's own words a job keeps (600 until 2026-12-08; Little Hero Books now sends each
+# page's story text so the model knows who and what the drawing shows). FLUX.2 [klein]'s text encoder reads far more.
+MAX_EXTRA = 1500
+
 FIDELITY = {
     "loose": "Keep the main subjects and the overall composition, but feel free to add detail and reinterpret the background.",
     "balanced": "Keep the same subjects, composition, poses and colour scheme.",
@@ -84,7 +88,7 @@ def label_of(key):
 def instruction(style_row, fidelity="balanced", extra=""):
     """The finished instruction the model gets: the style, what to keep, and the caller's own words."""
     parts = [(style_row["prompt"] or "").strip(), FIDELITY.get(fidelity, FIDELITY["balanced"])]
-    extra = C.text(extra, 600)
+    extra = C.text(extra, MAX_EXTRA)
     if extra:
         parts.append(extra if extra.endswith((".", "!", "?")) else extra + ".")
     return " ".join(p for p in parts if p)

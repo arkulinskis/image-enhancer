@@ -263,7 +263,7 @@ def clean_options(style=None, prompt="", fidelity="balanced", megapixels=None, s
     if cb and not cb.startswith("https://"):
         raise Refused(400, "callback_url must start with https://")
     return st, {"fidelity": fidelity, "megapixels": round(mp, 2), "seed": _int(seed, "seed", 0, 2 ** 48, None),
-                "format": fmt, "size": size, "extra": C.text(prompt, 600),
+                "format": fmt, "size": size, "extra": C.text(prompt, Styles.MAX_EXTRA),
                 "instruction": Styles.instruction(st, fidelity, prompt)}, cb, C.text(ref, 120) or None
 
 

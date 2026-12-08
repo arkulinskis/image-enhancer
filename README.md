@@ -32,7 +32,7 @@ your app <--result / webhook--                                       <--picture-
   (status, position, `eta_seconds`, `eta_at`, `next_try_at`, `result_url`; `?wait=20` long-polls), `GET /jobs/<id>/result`,
   `POST /jobs/<id>/cancel` (or `DELETE`), `GET /jobs`, `GET /queue`, `GET /styles`, `GET /health`, and
   `GET /files/<key>` (unguessable result/source links that work in an `<img>` without a key).
-- Options: `style`, `prompt` (extra words), `fidelity` (loose / balanced / strict), `megapixels` (0.25-2), `size`
+- Options: `style`, `prompt` (extra words, up to 1,500 characters), `fidelity` (loose / balanced / strict), `megapixels` (0.25-2), `size`
   (`model` or `source`), `format` (png / jpeg / webp), `seed`, `ref` (the app's own id), `callback_url` (https).
 - Webhooks: `{"event": "job.done" | "job.failed", "job": {...}}` signed `X-Enhancer-Signature: sha256=<HMAC>` with the
   key's webhook secret. Limits: 15 MB, 64-8000 px, PNG/JPEG/WebP (SVG: export as PNG first), hourly limit per key.

@@ -201,6 +201,9 @@ bad(call("style_save", "kids_book", "K", "", "short", True))
 st = ok(call("style_save", "kids_book", "Kids' book", "Soft and warm.", "Repaint as a soft storybook illustration with gouache texture.", True))["style"]
 assert st["changed"] and "storybook" in S.instruction(S.get("kids_book"), "strict", "add a red kite")
 assert S.instruction(S.get("kids_book"), "strict", "add a red kite").endswith("add a red kite.")
+long_words = "The child is a girl. " + "Papa Bear stirs the porridge by the red door. " * 30  # ~1,400 characters
+assert S.instruction(S.get("kids_book"), "strict", long_words).endswith(long_words.strip()), "app words up to 1,500 characters arrive whole"
+assert len(S.instruction(S.get("kids_book"), "strict", "x" * 5000)) < len(S.get("kids_book")["prompt"]) + 200 + S.MAX_EXTRA
 assert ok(call("style_reset", "kids_book"))["style"]["changed"] is False
 bad(call("style_reset", "nope"))
 
